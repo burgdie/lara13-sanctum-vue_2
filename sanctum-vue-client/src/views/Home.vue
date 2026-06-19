@@ -1,7 +1,5 @@
 <script setup>
-
-  import axios from 'axios';
-  import { reactive } from 'vue';
+  import { reactive, ref } from 'vue';
 
   import useAuth from "@/composable/useAuth"
   import Navigation from "@/components/Navigation.vue"
@@ -14,10 +12,16 @@
 
 
   const { login: loginAction} = useAuth();
+  const errorMessage = ref('');
 
-  const login = async(form) => {
-   loginAction(form);
+  const login = async () => {
+    errorMessage.value = '';
 
+    try {
+      await loginAction(form);
+    } catch (error) {
+      errorMessage.value = 'Login failed. Check the API connection and credentials.';
+    }
   }
 </script>
 
@@ -40,6 +44,7 @@
         placeholder="Password"
       >
       <button type="submit">Login</button>
+      <p v-if="errorMessage">{{ errorMessage }}</p>
     </form>
   </div>
 </template>
