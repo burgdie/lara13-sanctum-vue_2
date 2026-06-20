@@ -16,6 +16,8 @@ axios.defaults.baseURL = "http://l13_sanctum-vue.test" ;
 
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
+axios.defaults.headers.common["Accept"] = "application/json";
+axios.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
 
 const app = createApp(App)
 const {attempt} = useAuth();

@@ -11,7 +11,7 @@
   });
 
 
-  const { login: loginAction} = useAuth();
+  const { login: loginAction, errors } = useAuth();
   const errorMessage = ref('');
 
   const login = async () => {
@@ -36,6 +36,7 @@
         id="email"
         placeholder="Email"
       >
+      <p v-if="errors.email">{{ errors.email[0] }}</p>
       <input 
         v-model="form.password"
         type="password"
@@ -44,7 +45,7 @@
         placeholder="Password"
       >
       <button type="submit">Login</button>
-      <p v-if="errorMessage">{{ errorMessage }}</p>
+      <p v-if="errors.password">{{ errors.password[0] }}</p>
     </form>
   </div>
 </template>

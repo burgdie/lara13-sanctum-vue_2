@@ -1,4 +1,4 @@
-import { computed, reactive } from "vue";
+import { computed, reactive, ref } from "vue";
 import axios from "axios";
 
 const state = reactive({
@@ -10,6 +10,8 @@ export default function useAuth() {
   const authenticated = computed(() => state.authenticated);
 
   const user = computed(() => state.user);
+
+  const errors = ref({});
 
   const setAuthenticated = (authenticated) => {
     state.authenticated = authenticated;
@@ -35,10 +37,16 @@ export default function useAuth() {
 
   const login = async (form) => {
     try {
+      errors.value = {};
       await axios.get("/sanctum/csrf-cookie");
       await axios.post("/login", form);
       return attempt();
     } catch (error) {
+      if (error.response?.status === 422) {
+        errors.value = error.response.data.errors;
+        return Promise.reject(null);
+      }
+
       throw error;
     }
   };
@@ -48,5 +56,6 @@ export default function useAuth() {
     user,
     login,
     attempt,
+    errors
   };
 }
