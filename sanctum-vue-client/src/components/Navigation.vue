@@ -3,10 +3,20 @@
 import {RouterLink} from "vue-router";
 import useAuth from "@/composable/useAuth";
 import { ref } from "vue";
+import router from '@/router';
  
-const { user, authenticated, logout } = useAuth();
+const { user, authenticated, logout:logoutAction } = useAuth();
 
 const mobileNavigation = ref(false);
+
+const logout = () => {
+  logoutAction().then(() => {
+    mobileNavigation.value = false;
+    router.push({ name: 'login'});
+  });
+
+
+}
 </script>
 
 <template>
@@ -53,7 +63,10 @@ const mobileNavigation = ref(false);
           <div class="text-sm font-semibold leading-6 text-gray-900">
             {{ user.name }}
           </div>
-          <button @click="logout" v-if="authenticated" class="text-sm font-semibold leading-6 text-gray-900">
+          <button
+            @click="logout" 
+            v-if="authenticated"
+            class="text-sm font-semibold leading-6 text-gray-900">
             Log out &rarr;
           </button>
         </div>
@@ -105,7 +118,8 @@ const mobileNavigation = ref(false);
               <div v-if="authenticated">
                 <button
                   @click="logout"
-                  class="w-full text-left -mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+                  class="w-full text-left -mx-3 block rounded-lg px-3 py-2.5
+                  text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                 >
                   Log out
                 </button>
