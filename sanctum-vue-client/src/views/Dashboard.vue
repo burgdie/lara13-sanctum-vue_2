@@ -1,10 +1,10 @@
 <script setup>
-
+  import Header from "@/components/Header.vue"
 </script>
 
 <template>
   <div>
-    <h2>Dashboard</h2>
+    <Header title="Dashboard" />
   </div>
 </template>
 

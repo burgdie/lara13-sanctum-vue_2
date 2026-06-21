@@ -36,11 +36,13 @@ export default function useAuth() {
   };
 
   const login = async (form) => {
+    await axios.get("/sanctum/csrf-cookie");
     try {
       errors.value = {};
-      await axios.get("/sanctum/csrf-cookie");
-      await axios.post("/login", form);
+     
+      const response = await axios.post("/login", form);
       return attempt();
+   
     } catch (error) {
       if (error.response?.status === 422) {
         errors.value = error.response.data.errors;

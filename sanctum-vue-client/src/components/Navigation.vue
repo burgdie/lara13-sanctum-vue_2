@@ -19,7 +19,9 @@ const mobileNavigation = ref(false);
           <span class="text-xl font-bold"> Product Name </span>
         </a>
         <div class="hidden lg:flex lg:gap-x-12">
-          <RouterLink :to="{name: 'dashboard'}" class="text-sm font-semibold leading-6 text-gray-900">
+          <RouterLink 
+            v-if="authenticated"
+            :to="{name: 'dashboard'}" class="text-sm font-semibold leading-6 text-gray-900">
             Dashboard
           </RouterLink>
         </div>
@@ -56,9 +58,9 @@ const mobileNavigation = ref(false);
           </button>
         </div>
         <div v-if="!authenticated">
-          <a href="#" class="text-sm font-semibold leading-6 text-gray-900">
+          <RouterLink :to="{name: 'login'}" class="text-sm font-semibold leading-6 text-gray-900">
             Log in &rarr;
-          </a>
+          </RouterLink>
         </div>
       </div>
     </nav>
@@ -92,15 +94,12 @@ const mobileNavigation = ref(false);
         <div class="mt-6 flow-root">
           <div class="-my-6 divide-y divide-gray-500/10">
             <div class="space-y-2 py-6">
-              <!-- <a
-                href="#"
-                class="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-              >
-                Dashboard
-              </a> -->
-                <RouterLink :to="{name: 'dashboard'}" class="text-sm font-semibold leading-6 text-gray-900">
+              <RouterLink 
+                v-if="authenticated"
+                  :to="{name: 'dashboard'}" 
+                  class="text-sm font-semibold leading-6 text-gray-900">
                   Dashboard
-                </RouterLink>
+               </RouterLink>
             </div>
             <div class="py-6">
               <div v-if="authenticated">
@@ -112,12 +111,9 @@ const mobileNavigation = ref(false);
                 </button>
               </div>
               <div v-if="!authenticated">
-                <a
-                  href="#"
-                  class="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                >
-                  Log in
-                </a>
+                <RouterLink :to="{name: 'login'}" class="text-sm font-semibold leading-6 text-gray-900">
+                  Log in &rarr;
+                </RouterLink>
               </div>
             </div>
           </div>
