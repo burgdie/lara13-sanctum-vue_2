@@ -3,7 +3,8 @@ import Home from '../views/Home.vue'
 import Dashboard from '../views/Dashboard.vue'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
-
+import exampleMiddleware from "@/middleware/exampleMiddleware";
+import middlewarePipeline from './middlewarePipeline'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -13,12 +14,18 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: Home,
+      meta:{
+        middleware:[]
+      }
     },
    
     {
       path: '/dashboard',
       name: 'dashboard',
       component: Dashboard,
+      meta:{
+        middleware:[exampleMiddleware, exampleMiddleware , exampleMiddleware]
+      }
     },
     {
       path: '/login',
@@ -33,6 +40,51 @@ const router = createRouter({
     },
    
   ],
-})
+});
+
+  router.beforeEach((to, from, next) => {
+
+    if(!to.meta.middleware){
+      return next();
+    }
+    
+    //Get the middleware ;
+
+    const middleware = to.meta.middleware;
+      
+    const context = { to, from, next };
+
+    //Call the first middleware
+    return middleware[0]({
+      ...context,
+      next: middlewarePipeline(context, middleware, 1),
+  });
+
+    // const nextMiddleware = (index) => {
+    //   const currentMiddleware = middleware[index];
+
+    //   if (!currentMiddleware) {
+    //     return next;
+    //   }
+
+    //   return (...parameters) => {
+    //     if (parameters.length) {
+    //       return next(...parameters);
+    //     }
+
+    //     return currentMiddleware({
+    //       ...context,
+    //       next: nextMiddleware(index + 1),
+    //     });
+    //   };
+    // };
+
+    // return middleware[0]({
+    //   ...context,
+    //   // next: nextMiddleware(1),
+    // });
+
+
+  });
 
 export default router
