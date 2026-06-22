@@ -4,6 +4,7 @@
   import useAuth from "@/composable/useAuth"
   import Navigation from "@/components/Navigation.vue"
   import router from '@/router';
+  import {RouterLink} from "vue-router";
 
   const form = reactive({
     email: 'admin@admin.com',
@@ -92,11 +93,12 @@
 
       <p class="mt-10 text-center text-sm text-gray-500">
         Not signed up?
-        <a
-          href="#"
+        <RouterLink 
+          :to="{name: 'register'}"
           class="font-semibold leading-6 text-indigo-600 hover:text-indigo-500"
-          >Register</a
         >
+          Register
+        </RouterLink>
       </p>
     </div>
   </div>
