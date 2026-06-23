@@ -22,10 +22,11 @@ axios.defaults.headers.common["X-Requested-With"] = "XMLHttpRequest";
 const app = createApp(App)
 const {attempt} = useAuth();
 
-app.use(router)
+
 
 attempt().then(() => {
-  app.mount('#app')
+  app.use(router);
+  app.mount('#app');
 
 
 });

@@ -6,6 +6,7 @@ import Register from '../views/Register.vue'
 import exampleMiddleware from "@/middleware/exampleMiddleware";
 import middlewarePipeline from './middlewarePipeline'
 import redirectIfGuest from '@/middleware/redirectIfGuest.js'
+import redirectIfAuthenticated from '@/middleware/redirectIfAuthenticated.js'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -31,12 +32,18 @@ const router = createRouter({
       path: '/login',
       name: 'login',
       component: Login,
+      meta:{
+        middleware:[redirectIfAuthenticated]
+      }
     },
    
     {
       path: '/register',
       name: 'register',
       component: Register,
+      meta:{
+        middleware:[redirectIfAuthenticated]
+      }
     },
    
   ],
