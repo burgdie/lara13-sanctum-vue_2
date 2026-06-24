@@ -9,7 +9,7 @@ export default function useClass() {
       let response = await axios.get('/api/classes');
 
     classes.value = response.data;
-    console.log(response.data);
+    // console.log(response.data);
 
 
     }catch(error) {
