@@ -4,24 +4,17 @@ export default function middlewarePipeline(context, middleware, index){
 
   if(!nextMiddleware){
     return context.next;
-
-
-
   }
 
   return params => {
     if(params) {
-
-      console.log(params);
       return context.next(params)
-
     }
 
-    nextMiddleware({
+    return nextMiddleware({
       ...context,
       next: middlewarePipeline(context, middleware, index + 1 ),
     })
-
   };
 
 }

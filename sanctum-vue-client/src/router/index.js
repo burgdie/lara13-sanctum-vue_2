@@ -3,10 +3,10 @@ import Home from '../views/Home.vue'
 import Dashboard from '../views/Dashboard.vue'
 import Login from '../views/Login.vue'
 import Register from '../views/Register.vue'
-import exampleMiddleware from "@/middleware/exampleMiddleware";
 import middlewarePipeline from './middlewarePipeline'
 import redirectIfGuest from '@/middleware/redirectIfGuest.js'
 import redirectIfAuthenticated from '@/middleware/redirectIfAuthenticated.js'
+import Index from '../views/Student/Index.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -15,15 +15,20 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: Home,
-      meta:{
-        middleware:[]
-      }
     },
    
     {
       path: '/dashboard',
       name: 'dashboard',
       component: Dashboard,
+      meta:{
+        middleware:[redirectIfGuest]
+      }
+    },
+    {
+      path: '/students',
+      name: 'students.index',
+      component: Index,
       meta:{
         middleware:[redirectIfGuest]
       }
@@ -49,47 +54,27 @@ const router = createRouter({
   ],
 });
 
-  router.beforeEach((to, from, next) => {
+  router.beforeEach((to, from) => {
 
-    if(!to.meta.middleware){
-      return next();
+    if(!to.meta.middleware?.length){
+      return true;
     }
     
     //Get the middleware ;
 
     const middleware = to.meta.middleware;
       
-    const context = { to, from, next };
+    const context = {
+      to,
+      from,
+      next: (params) => params || true,
+    };
 
     //Call the first middleware
     return middleware[0]({
       ...context,
       next: middlewarePipeline(context, middleware, 1),
   });
-
-    // const nextMiddleware = (index) => {
-    //   const currentMiddleware = middleware[index];
-
-    //   if (!currentMiddleware) {
-    //     return next;
-    //   }
-
-    //   return (...parameters) => {
-    //     if (parameters.length) {
-    //       return next(...parameters);
-    //     }
-
-    //     return currentMiddleware({
-    //       ...context,
-    //       next: nextMiddleware(index + 1),
-    //     });
-    //   };
-    // };
-
-    // return middleware[0]({
-    //   ...context,
-    //   // next: nextMiddleware(1),
-    // });
 
 
   });

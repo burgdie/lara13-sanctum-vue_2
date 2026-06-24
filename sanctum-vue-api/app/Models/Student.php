@@ -22,11 +22,10 @@ class Student extends Model
     }
 
     /**
-     * Summary of sesction
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Section, Student>
      */
-    public function sesction(){
+    public function section()
+    {
         return $this->belongsTo(Section::class, 'section_id');
-
     }
 }
