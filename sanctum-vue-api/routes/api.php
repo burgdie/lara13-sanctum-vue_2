@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ClassController;
 use App\Http\Controllers\StudentController;
 use App\Http\Resources\UserResource;
 use Illuminate\Http\Request;
@@ -9,4 +10,10 @@ Route::get('/user', function (Request $request) {
     return UserResource::make($request->user());
 })->middleware('auth:sanctum');
 
-Route::apiResource('students', StudentController::class)->middleware('auth:sanctum');
+Route::group(['middleware' => 'auth:sanctum'],function() {
+
+  Route::apiResource('students', StudentController::class);
+  Route::get('classes', ClassController::class);
+
+});
+
