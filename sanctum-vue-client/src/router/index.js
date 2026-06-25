@@ -8,6 +8,7 @@ import redirectIfGuest from '@/middleware/redirectIfGuest.js'
 import redirectIfAuthenticated from '@/middleware/redirectIfAuthenticated.js'
 import Index from '../views/Student/Index.vue'
 import Create from '../views/Student/Create.vue'
+import Edit from '../views/Student/Edit.vue'
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -30,6 +31,14 @@ const router = createRouter({
       path: '/students',
       name: 'students.index',
       component: Index,
+      meta:{
+        middleware:[redirectIfGuest]
+      }
+    },
+    {
+      path: '/students/:id/edit',
+      name: 'students.edit',
+      component: Edit,
       meta:{
         middleware:[redirectIfGuest]
       }
