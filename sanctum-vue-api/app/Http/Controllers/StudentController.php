@@ -20,7 +20,10 @@ class StudentController extends Controller
 
   public function store(StoreStudentRequest $request){
     $student = Student::create($request->validated());
-    return StudentResource::make($student);
+
+    return response()->json([
+      'message' => 'Student created successfully',
+    ], 201);
 
   }
 }
