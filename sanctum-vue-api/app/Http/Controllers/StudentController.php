@@ -14,12 +14,13 @@ class StudentController extends Controller
    * Summary of index
    * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
    */
-  public function index()
+  public function index(Request $request)
   {
-    $studentsQuery = Student::with(['class', 'section']);
+    $studentsQuery = Student::with(['class', 'section'])
+      ->search($request);
 
     return StudentResource::collection(
-      $studentsQuery->paginate(10)
+      $studentsQuery->paginate(10)->withQueryString()
     );
   }
 
