@@ -1,5 +1,5 @@
 import axios from "axios";
-import {ref, watch, computed} from "vue";
+import {ref, watch} from "vue";
 
 export default function useStudent(){
 
@@ -7,20 +7,8 @@ export default function useStudent(){
    errors = ref({}),
    metaData = ref({}),
    search = ref(""),
+   class_id = ref(""),
    pageNumber = ref(1);
-
-
-  let studentsUrl = computed(() => {
-  let url = new URL("http://sanctum-vue-api.test/api/students");
-
-  url.searchParams.append("page", pageNumber.value);
-
-  if (search.value) {
-    url.searchParams.append("search", search.value);
-  }
-
-  return url;
-  });
 
   const fetchStudents = async() => {
     try {
@@ -28,6 +16,7 @@ export default function useStudent(){
         params: {
           page: pageNumber.value,
           search: search.value || undefined,
+          class_id: class_id.value || undefined,
         },
       });
 
@@ -108,21 +97,18 @@ export default function useStudent(){
 
   }
 
-  watch(
-     () => studentsUrl.value,
-     (updateStudentsUrl) =>  {
-      fetchStudents()
+  watch([search, class_id], () => {
+    if (pageNumber.value === 1) {
+      fetchStudents();
+      return;
     }
-  );
 
-  watch(
-    () => search.value,
-    (newValue) => {
-      if (newValue) {
-        pageNumber.value = 1;
-      }
-    }
-  );
+    pageNumber.value = 1;
+  });
+
+  watch(pageNumber, () => {
+    fetchStudents();
+  });
 
   return {
     fetchStudents,
@@ -136,6 +122,7 @@ export default function useStudent(){
     pageNumber,
     updatedPageNumber,
     search,
+    class_id,
   };
 
 }
